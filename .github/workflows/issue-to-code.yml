@@ -1,0 +1,21 @@
+name: Issue to Code Helper
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+jobs:
+  prepare-task:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log issue details
+        run: |
+          echo "Issue #${{ github.event.issue.number }}: ${{ github.event.issue.title }}"
+          echo "Body:"
+          echo "${{ github.event.issue.body }}"
