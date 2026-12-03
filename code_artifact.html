@@ -13,6 +13,9 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--txt);font-family:Nunito,system-ui,sans-serif;min-height:100vh}
 .font-fredoka{font-family:Fredoka,Nunito,system-ui,sans-serif}
 .glass-card{background:var(--card);border:1px solid rgba(148,163,184,.25);backdrop-filter:blur(8px)}
+.theme-forest{--bg1:#0f172a;--bg2:#052e16;--card:rgba(15,23,42,.78);--txt:#e2e8f0}
+.theme-sunset{--bg1:#27102a;--bg2:#451a03;--card:rgba(39,16,42,.82);--txt:#fef3c7}
+.theme-ocean{--bg1:#082f49;--bg2:#0f766e;--card:rgba(8,47,73,.82);--txt:#e0f2fe}
 #bread-avatar{transition:all 1.2s cubic-bezier(.34,1.56,.64,1);z-index:30;pointer-events:none}
 .walking-anim{animation:breadBob .3s infinite alternate ease-in-out}
 @keyframes breadBob{0%{transform:scale(1) translateY(0) rotate(-4deg)}100%{transform:scale(1.15) translateY(-14px) rotate(4deg)}}
@@ -21,7 +24,7 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--txt);f
 .hidden{display:none}
 </style>
 </head>
-<body class="p-3 md:p-6 flex flex-col items-center gap-4">
+<body id="app-body" class="theme-forest p-3 md:p-6 flex flex-col items-center gap-4">
 
 <!-- PAGE 1: WELCOME -->
 <section id="page-welcome" class="w-full max-w-3xl glass-card rounded-3xl p-6 md:p-10 text-center shadow-2xl">
@@ -29,29 +32,44 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--txt);f
     <div id="welcome-bread-svg" class="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden border-4 border-amber-400 shadow-xl bg-[#a9df79] flex items-center justify-center"></div>
     <span class="text-6xl">🥛</span>
   </div>
-  <span class="bg-amber-400/20 text-amber-300 border border-amber-400/40 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Интеграц хичээл</span>
-  <h1 class="font-fredoka text-4xl md:text-6xl font-bold text-amber-300 mt-3">Ноён Талхны Ойн Аялал</h1>
-  <p class="mt-3 text-slate-300">Ноён Талх 🍞 болон Уилк Сүү 🥛-тэй хамт 7 хичээлийн ойн цоорхойгоор аялж, даалгавруудыг багаараа биелүүлээрэй!</p>
+  <span id="welcome-badge" class="bg-amber-400/20 text-amber-300 border border-amber-400/40 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Интеграц хичээл</span>
+  <h1 id="welcome-title" class="font-fredoka text-4xl md:text-6xl font-bold text-amber-300 mt-3">Ноён Талхны Ойн Аялал</h1>
+  <p id="welcome-subtitle" class="mt-3 text-slate-300">Ноён Талх 🍞 болон Уилк Сүү 🥛-тэй хамт 7 хичээлийн ойн цоорхойгоор аялж, даалгавруудыг багаараа биелүүлээрэй!</p>
   <div class="flex flex-wrap gap-3 justify-center mt-6">
-    <button onclick="navigateTo('page-rules')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-fredoka font-bold px-8 py-3 rounded-2xl text-lg shadow-lg">Аялал эхлэх 🚀</button>
+    <button id="welcome-start-btn" onclick="navigateTo('page-rules')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-fredoka font-bold px-8 py-3 rounded-2xl text-lg shadow-lg">Аялал эхлэх 🚀</button>
     <button onclick="requestTeacherAccess()" class="border border-slate-500 hover:bg-slate-800 px-5 py-3 rounded-2xl text-sm font-semibold">🔐 Багшийн горим</button>
   </div>
 </section>
 
 <!-- PAGE 2: RULES -->
 <section id="page-rules" class="hidden w-full max-w-3xl glass-card rounded-3xl p-6 md:p-8 shadow-2xl">
-  <h2 class="font-fredoka text-3xl md:text-4xl font-bold text-amber-300 text-center mb-4">📜 Аяллын дэг</h2>
-  <ul class="space-y-3">
+  <h2 id="rules-heading" class="font-fredoka text-3xl md:text-4xl font-bold text-amber-300 text-center mb-4">📜 Аяллын дэг</h2>
+  <ul id="rules-list" class="space-y-3">
     <li class="bg-slate-800/70 rounded-2xl p-4">👥 <b>Багаар ажиллана.</b> Бүх гишүүн санал бодлоо хуваалцана.</li>
     <li class="bg-slate-800/70 rounded-2xl p-4">🗺️ <b>7 цоорхойг бүгдийг</b> дарааллаар нь эсвэл сонгон дайрна.</li>
     <li class="bg-slate-800/70 rounded-2xl p-4">✅ Даалгавраа дуусгаад «Гүйцэтгэлээ» товчийг дарна.</li>
     <li class="bg-slate-800/70 rounded-2xl p-4">🤝 Бусдыг сонсож, хүндэтгэнэ. Аюулгүй байдлын дүрмээ сахина.</li>
   </ul>
+
+  <!-- Сурагчдын 4 багийн самбар (Дэг баталгаажуулалт ба онооны хяналт) -->
+  <div id="student-teams-box" class="mt-5 bg-slate-900/75 border border-emerald-500/30 rounded-2xl p-4 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="font-fredoka text-lg text-emerald-300">🥯 Сурагчдын хэсэг — 4 Баг</h3>
+      <span id="active-team-badge" class="text-xs px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 font-bold">Идэвхтэй баг: Bagel</span>
+    </div>
+    <p class="text-xs text-slate-300">Багаа сонгоод аяллын дэгийг баталгаажуулна уу. Энд 4 багийн оноо бодит цагт харагдана.</p>
+    <div id="student-teams-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+    <div class="flex justify-end pt-1">
+      <button onclick="confirmRulesForActiveTeam()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-fredoka font-bold px-4 py-2 rounded-xl text-xs sm:text-sm">✔️ Дэгийг багаар баталгаажуулах</button>
+    </div>
+  </div>
+
   <div class="flex justify-between items-center pt-5 mt-5 border-t border-slate-700">
     <button onclick="navigateTo('page-welcome')" class="text-slate-400 hover:text-white px-4 py-2 rounded-xl text-sm font-semibold">← Буцах</button>
     <button onclick="navigateTo('page-map')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-fredoka font-bold px-6 py-2 rounded-2xl">Газрын зураг 🗺️</button>
   </div>
 </section>
+
 
 <!-- PAGE 3: MAP -->
 <section id="page-map" class="hidden w-full max-w-6xl glass-card rounded-3xl p-4 md:p-8 shadow-2xl">
@@ -59,6 +77,7 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--txt);f
     <span class="bg-emerald-400/20 text-emerald-300 border border-emerald-400/40 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">🗺️ Интерактив ойн газрын зураг</span>
     <h2 class="font-fredoka text-3xl md:text-5xl font-bold text-amber-300 mt-2">7 Ойн Цоорхойн Аялал</h2>
     <p class="text-slate-300 text-xs md:text-sm mt-1">Цоорхой дээр дарахад <b>Ноён Талх 🍞</b> замаар алхаж очно!</p>
+    <div id="map-team-scoreboard" class="mt-3 flex flex-wrap justify-center gap-2 text-xs"></div>
     <div class="max-w-md mx-auto mt-3">
       <div class="flex justify-between text-xs text-slate-300 mb-1"><span>Явц</span><span id="prog-text">0 / 7</span></div>
       <div class="h-3 bg-slate-800 rounded-full overflow-hidden"><div id="prog-bar" class="h-full bg-amber-400 transition-all duration-500" style="width:0%"></div></div>
@@ -79,7 +98,17 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--txt);f
     <p id="clearing-subtitle" class="text-slate-300 text-sm mt-1"></p>
   </div>
   <div class="mt-5 bg-slate-800/70 rounded-2xl p-4"><h3 class="font-fredoka text-emerald-300 text-lg mb-1">📖 Онол</h3><p id="clearing-theory"></p></div>
-  <div class="mt-3 bg-amber-950/60 border border-amber-500/40 rounded-2xl p-4"><h3 class="font-fredoka text-amber-300 text-lg mb-1">🎯 Даалгавар</h3><p id="clearing-tasks"></p></div>
+  <div class="mt-3 bg-amber-950/60 border border-amber-500/40 rounded-2xl p-4"><h3 class="font-fredoka text-amber-300 text-lg mb-1">🎯 Даалгавар</h3><div id="clearing-tasks"></div></div>
+  <div id="clearing-extra-tasks" class="mt-3 space-y-2"></div>
+  <div class="mt-4 bg-slate-900/70 border border-slate-700 rounded-2xl p-4">
+    <h3 class="font-fredoka text-sky-300 text-base mb-2">✍️ Багийн хариулт илгээх</h3>
+    <div class="flex flex-col sm:flex-row gap-2">
+      <select id="student-team-input" class="sm:w-48 bg-slate-800 border border-slate-600 rounded-xl px-3 py-2 text-sm"></select>
+      <input id="student-answer-input" type="text" placeholder="Даалгаврын хариултаа бичнэ үү..." class="flex-1 bg-slate-800 border border-slate-600 rounded-xl px-3 py-2 text-sm" onkeydown="if(event.key==='Enter')submitTeamAnswer()">
+      <button onclick="submitTeamAnswer()" class="bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm">Илгээх</button>
+    </div>
+    <div id="clearing-submissions" class="mt-3 space-y-1.5 text-xs text-slate-300"></div>
+  </div>
   <div class="flex flex-wrap justify-between gap-3 pt-5 mt-5 border-t border-slate-700">
     <button onclick="navigateTo('page-map')" class="text-slate-400 hover:text-white px-4 py-2 rounded-xl text-sm font-semibold">← Газрын зураг</button>
     <button onclick="completeClearing()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-fredoka font-bold px-6 py-2 rounded-2xl">✅ Гүйцэтгэлээ</button>
@@ -87,16 +116,128 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--txt);f
 </section>
 
 <!-- PAGE 5: TEACHER -->
-<section id="page-teacher" class="hidden w-full max-w-4xl glass-card rounded-3xl p-6 md:p-8 shadow-2xl">
-  <h2 class="font-fredoka text-3xl font-bold text-amber-300 text-center">🔐 Багшийн хяналтын самбар</h2>
-  <p class="text-center text-slate-300 text-sm mt-1">Хариулт, зөвлөмж ба сурагчдын явц</p>
-  <div id="teacher-list" class="mt-5 space-y-3"></div>
+<section id="page-teacher" class="hidden w-full max-w-5xl glass-card rounded-3xl p-6 md:p-8 shadow-2xl">
+  <div class="text-center">
+    <h2 class="font-fredoka text-3xl font-bold text-amber-300">🔐 Багшийн хяналтын самбар</h2>
+    <p class="text-slate-300 text-sm mt-1">Хичээлийн харагдац, засвар/үүсгэлт, хариулт ба багийн оноо</p>
+  </div>
+
+  <!-- Багшийн дэд хэсгүүдийн цэс -->
+  <div class="flex flex-wrap justify-center gap-2 mt-5 border-b border-slate-700 pb-4">
+    <button id="tab-btn-lesson" onclick="switchTeacherTab('lesson')" class="teacher-tab-btn bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm">📚 Хичээлийн хэсэг</button>
+    <button id="tab-btn-builder" onclick="switchTeacherTab('builder')" class="teacher-tab-btn bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-4 py-2 rounded-xl text-sm">🛠️ Засвар ба Үүсгэлт</button>
+    <button id="tab-btn-teams" onclick="switchTeacherTab('teams')" class="teacher-tab-btn bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-4 py-2 rounded-xl text-sm">🏆 Баг ба Хариулт</button>
+  </div>
+
+  <!-- 1. Хичээлийн хэсэг (Нүүр хэсэг, Ойн аялал, Онол, Даалгавар шууд харагдах/орох хэсэг) -->
+  <div id="teacher-panel-lesson" class="mt-5 space-y-5">
+    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <div class="text-xs uppercase tracking-wider text-emerald-300 font-bold">Нүүр хуудасны урьдчилсан харагдац</div>
+        <div id="teacher-welcome-preview-title" class="font-fredoka text-2xl text-amber-300 mt-0.5">Ноён Талхны Ойн Аялал</div>
+        <div id="teacher-welcome-preview-sub" class="text-xs text-slate-300 mt-0.5"></div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="navigateTo('page-welcome')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm">🏠 Нүүр хуудас</button>
+        <button onclick="navigateTo('page-map')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm">🗺️ Ойн аялал</button>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-fredoka text-lg text-emerald-300 mb-2">📖 7 Цоорхойн Онол ба Даалгавар</h3>
+      <div id="teacher-list" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- 2. Засварын болон үүсгэлтийн хэсэг (Нүүр & дараагийн хуудсуудын текст, загвар засах + шинэ дасгал даалгавар үүсгэх) -->
+  <div id="teacher-panel-builder" class="hidden mt-5 space-y-5">
+    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-3">
+      <h3 class="font-fredoka text-lg text-amber-300">✨ Нүүр хуудас ба Аяллын дэгийн текст, харагдах байдал засах</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Нүүр хуудасны гарчиг</label>
+          <input id="edit-welcome-title" type="text" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Эхлэх товчны текст</label>
+          <input id="edit-start-btn" type="text" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-sm">
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Нүүр хуудасны тайлбар текст</label>
+        <input id="edit-welcome-subtitle" type="text" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-sm">
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Аяллын дэгийн гарчиг</label>
+          <input id="edit-rules-heading" type="text" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Арын дэвсгэрийн өнгөний загвар</label>
+          <select id="edit-theme-select" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-sm">
+            <option value="theme-forest">🌲 Ойн гүн ногоон (Анхдагч)</option>
+            <option value="theme-sunset">🌅 Нар жаргах алтлаг</option>
+            <option value="theme-ocean">🌊 Далайн цэнхэр</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex justify-end">
+        <button onclick="savePageCustomization()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-5 py-2 rounded-xl text-sm">💾 Хуудсын тохиргоо хадгалах</button>
+      </div>
+    </div>
+
+    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-3">
+      <h3 class="font-fredoka text-lg text-emerald-300">🎯 Цоорхойн онол засах & Шинэ дасгал даалгавар үүсгэх</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Ойн цоорхой сонгох</label>
+          <select id="builder-clearing-select" onchange="loadClearingIntoBuilder()" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-sm"></select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Шинэ дасгал/даалгаврын гарчиг</label>
+          <input id="new-task-title" type="text" placeholder="Жишээ: Багийн хурдан сорил" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-sm">
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Онолын агуулга засах</label>
+        <textarea id="edit-clearing-theory" rows="2" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-sm"></textarea>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Шинэ дасгал даалгавар / асуулт</label>
+        <textarea id="new-task-desc" rows="2" placeholder="Сурагчдын хийх шинэ даалгавар эсвэл туршилтын заавар..." class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-sm"></textarea>
+      </div>
+      <div class="flex flex-wrap justify-between gap-2">
+        <button onclick="saveClearingTheoryEdit()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm">✏️ Онол шинэчлэх</button>
+        <button onclick="addCustomTask()" class="bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm">➕ Шинэ даалгавар нэмэх</button>
+      </div>
+      <div id="builder-custom-tasks-list" class="pt-2 space-y-1.5 text-xs text-slate-300"></div>
+    </div>
+  </div>
+
+  <!-- 3. Багийн оноо ба сурагчдын хариултын хэсэг -->
+  <div id="teacher-panel-teams" class="hidden mt-5 space-y-5">
+    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="font-fredoka text-lg text-amber-300">🏆 Багуудын оноо</h3>
+        <div class="flex gap-2">
+          <input id="new-team-name" type="text" placeholder="Шинэ багийн нэр" class="bg-slate-900 border border-slate-600 rounded-xl px-3 py-1.5 text-sm">
+          <button onclick="addTeam()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-3 py-1.5 rounded-xl text-sm">+ Баг нэмэх</button>
+        </div>
+      </div>
+      <div id="teacher-teams-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </div>
+
+    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-2">
+      <h3 class="font-fredoka text-lg text-sky-300">💬 Сурагчдын ирүүлсэн хариултууд</h3>
+      <div id="teacher-submissions-list" class="space-y-2 text-sm text-slate-300"></div>
+    </div>
+  </div>
+
   <div class="flex justify-between pt-5 mt-5 border-t border-slate-700">
     <button onclick="exitTeacherMode()" class="bg-slate-700 hover:bg-slate-600 px-5 py-2 rounded-xl text-sm font-semibold">Сурагчийн горим руу</button>
     <button onclick="resetProgress()" class="text-rose-300 hover:text-rose-200 px-4 py-2 rounded-xl text-sm font-semibold">↺ Явцыг дахин эхлүүлэх</button>
   </div>
 </section>
-
 <!-- PIN MODAL -->
 <div id="pin-modal" class="hidden fixed inset-0 z-40 bg-black/70 flex items-center justify-center p-4">
   <div class="glass-card rounded-3xl p-6 w-full max-w-xs text-center">
@@ -112,7 +253,7 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--txt);f
 <script>
 const clearingData = {
   history:{title:"1. Түүхийн ойн цоорхой",icon:"🏛️",subtitle:"Түүхэн цаг хугацаа ба Ноён Талхны үүсэл",theory:"Эртний Египетээс эхлэн талх ба исгэлтийн түүх хэрхэн эхэлсэн бэ? Хүн төрөлхтний газар тариалангийн анхны алхмууд болон монголчуудын уламжлалт хүнсний түүхтэй танилцацгаая.",tasks:"1-р баг: Эртний Египетийн гурил тээрэмдэх аргыг тайлбарлаж бичих.<br>2-р баг: Монгол түмний цагаан идээнээс талх орлох ямар түүхэн хүнснүүд байсныг нэрлэх.",color:"amber",note:"Египетчүүд чулуун тээрмээр улаанбуудай, арвайг нунтаглаж, анх исгэлтэй талх жигнэсэн. Монголчууд борц, боов, аарц, бүрэнхий зэргийг хэрэглэдэг."},
-  biology:{title:"2. Биологийн ойн цоорхой",icon:"🔬",subtitle:"Хөрөнгө мөөгөнцөр ба бактерийн ашигтай туршилт",theory:"Талх яагаад хөөдөг вэ? Хөрөнгө мөөгөнцөр (Yeast) хэмээх бичил биетэн сахар болон дулаан орчинд нүүрсхүчлийн хий (CO₂) үүсгэснээр талхыг хөвсгөр зөөлөн болгодог.",tasks:"Туршилт: Шилэн сав ашиглан хөрөнгө мөөгөнцөр ба сахартай бүлээн усны урвалыг ажиглаж, бөмбөлөг хөөрөх эсэхийг тэмдэглэ.",color:"emerald",note:"Усны дулаан ~35–40°C байвал тохиромжтой. Хэт халуун ус мөөгөнцрийг үхүүлнэ. Хөөс, бөмбөлөг = CO₂."},
+  biology:{title:"2. Биологийн ойн цоорхой",icon:"🔬",subtitle:"Хөрөнгө мөөгөнцөр ба бактерийн ашигтай туршилт",theory:"Талх яагаад хөөдөг вэ? Хөрөнгө мөөгөнцөр (Yeast) хэмээх бичил биетэн сахар болон дулаан орчинд нүүрсхүчлийн хий ($CO_2$) үүсгэснээр талхыг хөвсгөр зөөлөн болгодог.",tasks:"Туршилт: Шилэн сав ашиглан хөрөнгө мөөгөнцөр ба сахартай бүлээн усны урвалыг ажиглаж, бөмбөлөг хөөрөх эсэхийг тэмдэглэ.",color:"emerald",note:"Усны дулаан ~35–40°C байвал тохиромжтой. Хэт халуун ус мөөгөнцрийг үхүүлнэ. Хөөс, бөмбөлөг = CO2."},
   english:{title:"3. Англи хэлний ойн цоорхой",icon:"🇬🇧",subtitle:"Wilk the Milk & Bread Boy’s English Class",theory:"Learn forest & bakery vocabulary: Bread, Milk, Yeast, Forest, Adventure, Teamwork, Safety Rules, Nutrition.",tasks:"Task: Write 3 sentences in English about your favorite bakery friend using “like” and “because”.",color:"cyan",note:"Жишээ: I like Mr. Bread because he is kind."},
   math:{title:"4. Математикийн ойн цоорхой",icon:"📐",subtitle:"Геометрийн дүрс ба орцын пропорц",theory:"Талх ба сүүний савны эзлэхүүн, гадаргуугийн талбайг олох. 1 кг талх барихад 600 г гурил, 350 мл ус орох бол 5 талханд хэдэн грамм гурил орох вэ?",tasks:"Бодлого: Ноён Талхны өндөр 15 см, Уилк Сүүний өндөр 12 см. Тэдний харьцааг хамгийн хялбар бутархайгаар илэрхийл.",color:"purple",note:"Хариулт: 5 × 600 = 3000 г гурил (3 кг). Харьцаа 15/12 = 5/4."},
   literature:{title:"5. Уран зохиолын ойн цоорхой",icon:"📚",subtitle:"Ойн үлгэр зохиох ба дүрүүдийн яриа",theory:"Зохиолын дүрүүдийн зан чанарыг тодорхойлох: Ноён Талхны тусархаг зан, Уилк Сүүний цовоо сэргэлэн байдал.",tasks:"Даалгавар: Багаар хамтран «Ойн гүнд төөрсөн нь» сэдэвт 5 өгүүлбэртэй богино эсээ зохиож бич.",color:"rose",note:"Эхлэл–өрнөл–оргил–төгсгөл бүтэц, дүрийн зан чанар тусгагдсан эсэхийг үнэлнэ."},
@@ -121,18 +262,31 @@ const clearingData = {
 };
 const colors={amber:["bg-amber-950/90 border-amber-500 hover:border-amber-300","text-amber-300"],emerald:["bg-emerald-950/90 border-emerald-500 hover:border-emerald-300","text-emerald-300"],cyan:["bg-cyan-950/90 border-cyan-500 hover:border-cyan-300","text-cyan-300"],purple:["bg-purple-950/90 border-purple-500 hover:border-purple-300","text-purple-300"],rose:["bg-rose-950/90 border-rose-500 hover:border-rose-300","text-rose-300"],orange:["bg-orange-950/90 border-orange-500 hover:border-orange-300","text-orange-300"],yellow:["bg-yellow-950/90 border-yellow-500 hover:border-yellow-300","text-yellow-300"]};
 const keys=Object.keys(clearingData);
-let current=null, done=new Set(), teacherMode=false;
+let current=null, done=new Set(), teacherMode=false, activeTeacherTab='lesson';
 
-// Ноён Талхны шинэ зургийг аватарт ашиглах (зураг ачаалагдахгүй үед fallback ажиллана)
-const BREAD="images.jpg";
-const BREAD_FALLBACK="https://placehold.co/120x120/f59e0b/451a03?text=Bread";
+const pageSettings={
+  welcomeTitle:"Ноён Талхны Ойн Аялал",
+  welcomeSubtitle:"Ноён Талх 🍞 болон Уилк Сүү 🥛-тэй хамт 7 хичээлийн ойн цоорхойгоор аялж, даалгавруудыг багаараа биелүүлээрэй!",
+  startBtnText:"Аялал эхлэх 🚀",
+  rulesHeading:"📜 Аяллын дэг",
+  theme:"theme-forest"
+};
+const customTasks={};
+const teams=[
+  {name:"Bagel",emoji:"🥯",score:0,rulesConfirmed:false},
+  {name:"Preztel",emoji:"🥨",score:0,rulesConfirmed:false},
+  {name:"Macaron",emoji:"MAC",displayEmoji:"🍬",score:0,rulesConfirmed:false},
+  {name:"Bully pie",emoji:"🥧",score:0,rulesConfirmed:false}
+];
+let activeTeamName="Bagel";
+const submissions=[];
+
 const NS="http://www.w3.org/2000/svg";
 const pts={start:[70,565],history:[200,445],biology:[110,290],english:[300,165],math:[510,275],literature:[610,445],pe:[800,505],primary:[890,290]};
 const shortN={history:"Түүх",biology:"Биологи",english:"Англи хэл",math:"Математик",literature:"Уран зохиол",pe:"Биеийн тамир",primary:"Бага анги"};
 let pathEl,avatar,curLen=0,walking=false,mapBuilt=false,lens={},badges={};
 function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 
-// Илгээсэн зураг дээрх Ноён Талхны дүрийг цэвэр SVG вектор дүрсээр бүтээх функц
 function createMrBreadSVG(size=72){
   const svg=el('svg',{viewBox:'0 0 120 120',width:size,height:size});
   const defs=el('defs',{},svg);
@@ -147,32 +301,24 @@ function createMrBreadSVG(size=72){
   el('stop',{offset:'100%','stop-color':'#f6c77c'},crumbGrad);
 
   el('rect',{width:120,height:120,fill:'url(#breadBg)'},svg);
-  // Зүүн ба баруун гар
   el('path',{d:'M27 78 C12 72, 12 96, 28 100',fill:'none','stroke-linecap':'round','stroke-linejoin':'round',stroke:'#4a2518','stroke-width':8},svg);
   el('path',{d:'M93 78 C108 72, 108 96, 92 100',fill:'none','stroke-linecap':'round','stroke-linejoin':'round',stroke:'#4a2518','stroke-width':8},svg);
-  // Талхны хүрээ болон зөөлөн эд
   const loafPath='M25 56 C25 22, 95 22, 95 56 L95 104 L25 104 Z';
   el('path',{d:loafPath,fill:'url(#crustGrad)',stroke:'#9e4b06','stroke-width':2.5},svg);
   const innerPath='M32 57 C32 30, 88 30, 88 57 L88 94 L32 94 Z';
   el('path',{d:innerPath,fill:'url(#crumbGrad)',stroke:'#e8b264','stroke-width':1.5},svg);
-  // Хөмсөг
   el('path',{d:'M39 46 C44 40, 53 41, 56 47',fill:'none',stroke:'#dca257','stroke-width':3.5,'stroke-linecap':'round'},svg);
   el('path',{d:'M64 47 C67 41, 76 40, 81 46',fill:'none',stroke:'#dca257','stroke-width':3.5,'stroke-linecap':'round'},svg);
-  // Нүд
   [[47,56],[73,56]].forEach(([cx,cy])=>{
     el('circle',{cx,cy,r:10.5,fill:'#ffffff',stroke:'#d4c7b4','stroke-width':1.2},svg);
     el('circle',{cx:cx+(cx<60?1.5:-1.5),cy:cy+1,r:6.2,fill:'#1573b8'},svg);
     el('circle',{cx:cx+(cx<60?1.5:-1.5),cy:cy+1,r:3.2,fill:'#0f172a'},svg);
     el('circle',{cx:cx+(cx<60?3.5:0.5),cy:cy-2,r:2.1,fill:'#ffffff'},svg);
   });
-  // Ам ба шүд
   el('path',{d:'M46 78 C51 89, 69 89, 74 78 Z',fill:'#4a1815'},svg);
   el('path',{d:'M51 85 Q60 88 69 85 L67 87 Q60 89 53 87 Z',fill:'#ffffff'},svg);
-  // Сахал
   el('path',{d:'M35 72 C36 63, 53 63, 60 67 C67 63, 84 63, 85 72 C85 80, 68 81, 60 76 C52 81, 35 80, 35 72 Z',fill:'#5c3123',stroke:'#3d1e14','stroke-width':1.5},svg);
-  // Хамар
   el('ellipse',{cx:60,cy:65,rx:8.5,ry:6.5,fill:'#f29c8b',stroke:'#cf7665','stroke-width':1.2},svg);
-  // Цагаан цамц ба зангиа
   el('rect',{x:25,y:92,width:70,height:28,fill:'#f8fafc',stroke:'#cbd5e1','stroke-width':1.5},svg);
   el('polygon',{points:'44,92 60,103 52,107',fill:'#ffffff',stroke:'#94a3b8','stroke-width':1.2},svg);
   el('polygon',{points:'76,92 60,103 68,107',fill:'#ffffff',stroke:'#94a3b8','stroke-width':1.2},svg);
@@ -186,7 +332,6 @@ function initWelcomeAvatar(){
   const host=document.getElementById('welcome-bread-svg');
   if(host&&!host.hasChildNodes())host.appendChild(createMrBreadSVG(112));
 }
-initWelcomeAvatar();
 
 function catmull(P){let d=`M${P[0][0]} ${P[0][1]}`;for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;d+=` C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6} ${p2[0]} ${p2[1]}`}return d}
 function buildMap(){
@@ -195,21 +340,16 @@ function buildMap(){
   const defs=el('defs',{},s);
   const g=el('radialGradient',{id:'grass',cx:'50%',cy:'45%',r:'75%'},defs);
   el('stop',{offset:'0','stop-color':'#7dbb4f'},g);el('stop',{offset:'1','stop-color':'#3f8a3a'},g);
-  const cp=el('clipPath',{id:'face'},defs);el('circle',{cx:0,cy:-42,r:32},cp);
   el('rect',{width:1000,height:620,fill:'url(#grass)'},s);
-  // hills
   [[160,520,260,90,'#6fae45'],[640,560,300,80,'#5fa13f'],[820,380,200,70,'#6fae45'],[420,120,240,60,'#5fa13f'],[250,330,160,50,'#78b84b']].forEach(h=>el('ellipse',{cx:h[0],cy:h[1],rx:h[2],ry:h[3],fill:h[4],opacity:.6},s));
-  // mountains
   [[760,150,880,10,1000,150],[700,150,790,50,880,150],[880,150,960,40,1040,150]].forEach((m,i)=>{
     el('polygon',{points:`${m[0]},${m[1]} ${m[2]},${m[3]} ${m[4]},${m[5]}`,fill:i==1?'#8a96a8':'#778397'},s);
     el('polygon',{points:`${m[2]-26},${m[3]+34} ${m[2]},${m[3]} ${m[2]+26},${m[3]+34} ${m[2]+10},${m[3]+28} ${m[2]},${m[3]+38} ${m[2]-12},${m[3]+28}`,fill:'#f1f5f9'},s)});
-  // lake + river
   el('ellipse',{cx:130,cy:105,rx:85,ry:46,fill:'#2f7fb8'},s);el('ellipse',{cx:130,cy:101,rx:72,ry:36,fill:'#4fa3d9'},s);
   const rd="M 395 -10 C 440 90 380 200 425 330 S 385 520 365 640";
   el('path',{d:rd,fill:'none',stroke:'#2f7fb8','stroke-width':34,'stroke-linecap':'round'},s);
   const river=el('path',{d:rd,fill:'none',stroke:'#58b0e6','stroke-width':24,'stroke-linecap':'round'},s);
   el('path',{d:rd,fill:'none',stroke:'#bfe6fb','stroke-width':3,'stroke-dasharray':'14 22',opacity:.8},s);
-  // path
   const order=['start',...keys];
   const d=catmull(order.map(k=>pts[k]));
   el('path',{d,fill:'none',stroke:'#5a3a1c','stroke-width':24,'stroke-linecap':'round','stroke-linejoin':'round'},s);
@@ -218,7 +358,6 @@ function buildMap(){
   const L=pathEl.getTotalLength();
   const samp=[];for(let l=0;l<=L;l+=6){const q=pathEl.getPointAtLength(l);samp.push([q.x,q.y,l])}
   order.forEach(k=>{let b=1e9,bl=0;samp.forEach(q=>{const dd=Math.hypot(q[0]-pts[k][0],q[1]-pts[k][1]);if(dd<b){b=dd;bl=q[2]}});lens[k]=bl});
-  // trees
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const rs=[];const RL=river.getTotalLength();for(let l=0;l<=RL;l+=15){const q=river.getPointAtLength(l);rs.push([q.x,q.y])}
   const trees=[];
@@ -236,10 +375,8 @@ function buildMap(){
     el('rect',{x:-4,y:-14,width:8,height:16,fill:'#6b4423'},gt);
     if(t[3]){el('polygon',{points:'0,-62 -17,-26 17,-26',fill:'#2f6b3a'},gt);el('polygon',{points:'0,-48 -21,-12 21,-12',fill:'#3b8446'},gt)}
     else{el('circle',{cx:0,cy:-30,r:20,fill:'#2f7a3a'},gt);el('circle',{cx:-8,cy:-36,r:13,fill:'#43944a'},gt);el('circle',{cx:9,cy:-26,r:12,fill:'#3b8a44'},gt)}});
-  // start camp
   const st=el('g',{},s);el('text',{x:pts.start[0],y:pts.start[1]+8,'font-size':40,'text-anchor':'middle'},st).textContent='⛺';
   const stl=el('text',{x:pts.start[0],y:pts.start[1]+34,'text-anchor':'middle','font-size':15,'font-family':'Fredoka',fill:'#fff','font-weight':700,stroke:'#14532d','stroke-width':4,'paint-order':'stroke'},st);stl.textContent='Эхлэл';
-  // clearings
   keys.forEach((k,i)=>{
     const [x,y]=pts[k];const c=el('g',{transform:`translate(${x} ${y})`,style:'cursor:pointer'},s);
     el('ellipse',{cx:0,cy:6,rx:66,ry:46,fill:'#000',opacity:.2},c);
@@ -254,7 +391,6 @@ function buildMap(){
     c.addEventListener('mouseenter',()=>c.setAttribute('transform',`translate(${x} ${y}) scale(1.08)`));
     c.addEventListener('mouseleave',()=>c.setAttribute('transform',`translate(${x} ${y})`));
   });
-  // Mr. Bread
   avatar=el('g',{},s);
   el('ellipse',{cx:0,cy:2,rx:26,ry:7,fill:'#000',opacity:.3},avatar);
   const ab=el('g',{id:'av-body'},avatar);
@@ -304,7 +440,42 @@ function openClearing(key){
   document.getElementById('clearing-subtitle').innerText=d.subtitle;
   document.getElementById('clearing-theory').innerHTML=d.theory;
   document.getElementById('clearing-tasks').innerHTML=d.tasks;
+  syncTeamSelectors();
+  renderClearingExtraTasksAndSubmissions(key);
   navigateTo('page-clearing-detail');
+}
+
+function renderClearingExtraTasksAndSubmissions(key){
+  const extraHost=document.getElementById('clearing-extra-tasks');
+  const list=customTasks[key]||[];
+  extraHost.innerHTML=list.map(item=>`
+    <div class="bg-indigo-950/60 border border-indigo-400/40 rounded-2xl p-3.5">
+      <div class="font-fredoka text-indigo-200 text-sm">✨ Нэмэлт даалгавар: ${escapeHtml(item.title)}</div>
+      <div class="text-sm text-slate-200 mt-1">${escapeHtml(item.desc)}</div>
+    </div>
+  `).join('');
+
+  const subHost=document.getElementById('clearing-submissions');
+  const items=submissions.filter(s=>s.clearingKey===key);
+  subHost.innerHTML=items.length
+    ? items.map(s=>`<div class="bg-slate-800/80 rounded-lg px-3 py-1.5"><b>${escapeHtml(s.team)}:</b> ${escapeHtml(s.answer)} <span class="text-slate-400">(${s.time})</span></div>`).join('')
+    : `<div class="text-slate-500">Энэ цоорхойд одоогоор хариулт илгээгдээгүй байна.</div>`;
+}
+
+function submitTeamAnswer(){
+  if(!current)return;
+  const teamInput=document.getElementById('student-team-input');
+  const ansInput=document.getElementById('student-answer-input');
+  const team=(teamInput.value||'').trim()||activeTeamName;
+  activeTeamName=team;
+  const answer=(ansInput.value||'').trim();
+  if(!answer){showToast("Хариултаа бичнэ үү!");return;}
+  const now=new Date().toLocaleTimeString('mn-MN',{hour:'2-digit',minute:'2-digit'});
+  submissions.unshift({team,clearingKey:current,answer,time:now});
+  ansInput.value='';
+  renderStudentTeams();
+  renderClearingExtraTasksAndSubmissions(current);
+  showToast(`${team} багийн хариулт илгээгдлээ! 📩`);
 }
 
 function completeClearing(){
@@ -312,27 +483,234 @@ function completeClearing(){
   navigateTo('page-map');
 }
 
+function applyPageSettings(){
+  document.getElementById('app-body').className=`${pageSettings.theme} p-3 md:p-6 flex flex-col items-center gap-4`;
+  document.getElementById('welcome-title').innerText=pageSettings.welcomeTitle;
+  document.getElementById('welcome-subtitle').innerText=pageSettings.welcomeSubtitle;
+  document.getElementById('welcome-start-btn').innerText=pageSettings.startBtnText;
+  document.getElementById('rules-heading').innerText=pageSettings.rulesHeading;
+  const pt=document.getElementById('teacher-welcome-preview-title');
+  const ps=document.getElementById('teacher-welcome-preview-sub');
+  if(pt)pt.innerText=pageSettings.welcomeTitle;
+  if(ps)ps.innerText=pageSettings.welcomeSubtitle;
+}
+
+function switchTeacherTab(tab){
+  activeTeacherTab=tab;
+  ['lesson','builder','teams'].forEach(t=>{
+    document.getElementById(`teacher-panel-${t}`).classList.toggle('hidden',t!==tab);
+    const btn=document.getElementById(`tab-btn-${t}`);
+    if(t===tab){
+      btn.className='teacher-tab-btn bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm';
+    }else{
+      btn.className='teacher-tab-btn bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-4 py-2 rounded-xl text-sm';
+    }
+  });
+  if(tab==='lesson')renderTeacher();
+  if(tab==='builder')populateBuilderForm();
+  if(tab==='teams')renderTeamsAndSubmissions();
+}
+
+function populateBuilderForm(){
+  document.getElementById('edit-welcome-title').value=pageSettings.welcomeTitle;
+  document.getElementById('edit-welcome-subtitle').value=pageSettings.welcomeSubtitle;
+  document.getElementById('edit-start-btn').value=pageSettings.startBtnText;
+  document.getElementById('edit-rules-heading').value=pageSettings.rulesHeading;
+  document.getElementById('edit-theme-select').value=pageSettings.theme;
+
+  const sel=document.getElementById('builder-clearing-select');
+  const prevVal=sel.value||keys[0];
+  sel.innerHTML=keys.map(k=>`<option value="${k}">${clearingData[k].title}</option>`).join('');
+  sel.value=prevVal;
+  loadClearingIntoBuilder();
+}
+
+function loadClearingIntoBuilder(){
+  const key=document.getElementById('builder-clearing-select').value||keys[0];
+  document.getElementById('edit-clearing-theory').value=clearingData[key].theory;
+  renderBuilderCustomTasks(key);
+}
+
+function renderBuilderCustomTasks(key){
+  const list=customTasks[key]||[];
+  const host=document.getElementById('builder-custom-tasks-list');
+  host.innerHTML=list.length
+    ? list.map(item=>`<div class="bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 flex justify-between items-start gap-2"><div><b class="text-sky-300">${escapeHtml(item.title)}:</b> ${escapeHtml(item.desc)}</div><button onclick="removeCustomTask('${key}','${item.id}')" class="text-rose-400 hover:text-rose-200 text-xs font-bold">Устгах</button></div>`).join('')
+    : `<div class="text-slate-500">Энэ цоорхойд нэмэлт даалгавар үүсгээгүй байна.</div>`;
+}
+
+function savePageCustomization(){
+  pageSettings.welcomeTitle=(document.getElementById('edit-welcome-title').value||'').trim()||pageSettings.welcomeTitle;
+  pageSettings.welcomeSubtitle=(document.getElementById('edit-welcome-subtitle').value||'').trim()||pageSettings.welcomeSubtitle;
+  pageSettings.startBtnText=(document.getElementById('edit-start-btn').value||'').trim()||pageSettings.startBtnText;
+  pageSettings.rulesHeading=(document.getElementById('edit-rules-heading').value||'').trim()||pageSettings.rulesHeading;
+  pageSettings.theme=document.getElementById('edit-theme-select').value||'theme-forest';
+  applyPageSettings();
+  showToast("Нүүр болон дэгийн тохиргоо хадгалагдлаа! ✨");
+}
+
+function saveClearingTheoryEdit(){
+  const key=document.getElementById('builder-clearing-select').value||keys[0];
+  const val=(document.getElementById('edit-clearing-theory').value||'').trim();
+  if(!val){showToast("Онолын текстийг хоосон орхиж болохгүй.");return;}
+  clearingData[key].theory=val;
+  if(current===key)document.getElementById('clearing-theory').innerHTML=clearingData[key].theory;
+  showToast(`${clearingData[key].title}-ийн онол шинэчлэгдлээ! ✏️`);
+}
+
+function addCustomTask(){
+  const key=document.getElementById('builder-clearing-select').value||keys[0];
+  const title=(document.getElementById('new-task-title').value||'').trim();
+  const desc=(document.getElementById('new-task-desc').value||'').trim();
+  if(!title||!desc){showToast("Шинэ даалгаврын гарчиг болон тайлбарыг бөглөнө үү!");return;}
+  if(!customTasks[key])customTasks[key]=[];
+  customTasks[key].push({id:String(Date.now()),title,desc});
+  document.getElementById('new-task-title').value='';
+  document.getElementById('new-task-desc').value='';
+  renderBuilderCustomTasks(key);
+  if(current===key)renderClearingExtraTasksAndSubmissions(key);
+  showToast("Шинэ дасгал даалгавар нэмэгдлээ! ➕");
+}
+
+function removeCustomTask(key,id){
+  customTasks[key]=(customTasks[key]||[]).filter(x=>x.id!==id);
+  renderBuilderCustomTasks(key);
+  if(current===key)renderClearingExtraTasksAndSubmissions(key);
+}
+
+function selectStudentTeam(name){
+  activeTeamName=name;
+  syncTeamSelectors();
+  renderStudentTeams();
+}
+
+function confirmRulesForActiveTeam(){
+  const tm=teams.find(t=>t.name===activeTeamName);
+  if(!tm)return;
+  tm.rulesConfirmed=true;
+  renderStudentTeams();
+  renderTeamsAndSubmissions();
+  showToast(`${tm.name} баг аяллын дэгийг баталгаажууллаа! ✅`);
+}
+
+function syncTeamSelectors(){
+  const sel=document.getElementById('student-team-input');
+  if(!sel)return;
+  sel.innerHTML=teams.map(t=>`<option value="${escapeHtml(t.name)}">${t.displayEmoji||t.emoji} ${escapeHtml(t.name)}</option>`).join('');
+  if(teams.some(t=>t.name===activeTeamName)){
+    sel.value=activeTeamName;
+  }else if(teams.length){
+    activeTeamName=teams[0].name;
+    sel.value=activeTeamName;
+  }
+}
+
+function renderStudentTeams(){
+  syncTeamSelectors();
+  const badge=document.getElementById('active-team-badge');
+  if(badge)badge.innerText=`Идэвхтэй баг: ${activeTeamName}`;
+
+  const grid=document.getElementById('student-teams-grid');
+  if(grid){
+    grid.innerHTML=teams.map(tm=>{
+      const isSelected=tm.name===activeTeamName;
+      const em=tm.displayEmoji||tm.emoji||'🏅';
+      return `<div onclick="selectStudentTeam('${escapeHtml(tm.name)}')" class="cursor-pointer rounded-2xl p-3 border transition flex items-center justify-between gap-2 ${isSelected?'bg-amber-400/15 border-amber-400':'bg-slate-800/80 border-slate-700 hover:border-slate-500'}">
+        <div>
+          <div class="font-fredoka text-sm ${isSelected?'text-amber-300':'text-slate-100'}">${em} ${escapeHtml(tm.name)}</div>
+          <div class="text-[11px] ${tm.rulesConfirmed?'text-emerald-300':'text-slate-400'} mt-0.5">${tm.rulesConfirmed?'Дэг баталгаажсан ✓':'Дэг хүлээгдэж буй'}</div>
+        </div>
+        <div class="text-right">
+          <div class="text-xs font-bold text-emerald-300">Оноо: ${tm.score}</div>
+          ${isSelected?'<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-bold">Сонгогдсон</span>':''}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  const mapBoard=document.getElementById('map-team-scoreboard');
+  if(mapBoard){
+    mapBoard.innerHTML=teams.map(tm=>{
+      const em=tm.displayEmoji||tm.emoji||'🏅';
+      const isActive=tm.name===activeTeamName;
+      return `<button onclick="selectStudentTeam('${escapeHtml(tm.name)}')" class="px-3 py-1.5 rounded-xl border ${isActive?'bg-amber-400/20 border-amber-400 text-amber-200':'bg-slate-800/80 border-slate-700 text-slate-300'} font-semibold">${em} ${escapeHtml(tm.name)}: <b class="text-emerald-300">${tm.score}</b></button>`;
+    }).join('');
+  }
+}
+
+function adjustTeamScore(index,delta){
+  if(!teams[index])return;
+  teams[index].score+=delta;
+  renderTeamsAndSubmissions();
+}
+
+function addTeam(){
+  const input=document.getElementById('new-team-name');
+  const name=(input.value||'').trim();
+  if(!name){showToast("Багийн нэр оруулна уу!");return;}
+  if(teams.some(t=>t.name.toLowerCase()===name.toLowerCase())){showToast("Энэ нэртэй баг аль хэдийн байна.");return;}
+  teams.push({name,emoji:"🏅",score:0,rulesConfirmed:false});
+  activeTeamName=name;
+  input.value='';
+  renderTeamsAndSubmissions();
+  showToast(`"${name}" баг нэмэгдлээ! 🎉`);
+}
+
+function renderTeamsAndSubmissions(){
+  renderStudentTeams();
+  const teamsHost=document.getElementById('teacher-teams-list');
+  teamsHost.innerHTML=teams.map((tm,i)=>{
+    const em=tm.displayEmoji||tm.emoji||'🏅';
+    return `<div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+      <div>
+        <div class="font-fredoka text-amber-200">${em} ${escapeHtml(tm.name)}</div>
+        <div class="text-xs text-emerald-300 font-bold mt-0.5">Оноо: ${tm.score} • <span class="${tm.rulesConfirmed?'text-emerald-300':'text-slate-400'}">${tm.rulesConfirmed?'Дэг баталгаажсан':'Дэг баталгаажаагүй'}</span></div>
+      </div>
+      <div class="flex gap-1.5">
+        <button onclick="adjustTeamScore(${i},-1)" class="bg-slate-700 hover:bg-slate-600 px-2.5 py-1 rounded-lg text-xs font-bold">-1</button>
+        <button onclick="adjustTeamScore(${i},1)" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-2.5 py-1 rounded-lg text-xs font-bold">+1</button>
+        <button onclick="adjustTeamScore(${i},5)" class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-2.5 py-1 rounded-lg text-xs font-bold">+5</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  const subHost=document.getElementById('teacher-submissions-list');
+  subHost.innerHTML=submissions.length
+    ? submissions.map(s=>{
+      const cTitle=clearingData[s.clearingKey]?clearingData[s.clearingKey].title:s.clearingKey;
+      return `<div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3"><div class="flex justify-between text-xs text-amber-300 font-bold"><span>${escapeHtml(s.team)} • ${escapeHtml(cTitle)}</span><span>${escapeHtml(s.time)}</span></div><div class="mt-1 text-slate-200">${escapeHtml(s.answer)}</div></div>`;
+    }).join('')
+    : `<div class="text-slate-500">Сурагчдаас ирсэн хариулт одоогоор байхгүй байна.</div>`;
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
 function renderTeacher(){
+  applyPageSettings();
   document.getElementById('teacher-list').innerHTML=keys.map(k=>{
     const d=clearingData[k];
-    return `<div class="bg-slate-800/70 rounded-2xl p-4"><div class="flex justify-between items-center"><h3 class="font-fredoka text-lg text-amber-300">${d.icon} ${d.title}</h3><span class="text-xs px-2 py-1 rounded-full ${done.has(k)?'bg-emerald-500 text-slate-950':'bg-slate-700'}">${done.has(k)?'Гүйцэтгэсэн':'Хүлээгдэж буй'}</span></div><p class="text-sm text-slate-300 mt-2">💡 ${d.note}</p></div>`;
+    const extraCount=(customTasks[k]||[]).length;
+    return `<div class="bg-slate-800/70 rounded-2xl p-4"><div class="flex justify-between items-center gap-2"><h3 class="font-fredoka text-lg text-amber-300">${d.icon} ${d.title}</h3><div class="flex items-center gap-2">${extraCount?`<span class="text-xs px-2 py-1 rounded-full bg-indigo-500/30 text-indigo-200 border border-indigo-400/40">+${extraCount} даалгавар</span>`:''}<span class="text-xs px-2 py-1 rounded-full ${done.has(k)?'bg-emerald-500 text-slate-950':'bg-slate-700'}">${done.has(k)?'Гүйцэтгэсэн':'Хүлээгдэж буй'}</span></div></div><p class="text-xs text-emerald-300 mt-1.5">Онол: ${d.theory}</p><p class="text-sm text-slate-300 mt-2">💡 ${d.note}</p></div>`;
   }).join('');
 }
 
-function resetProgress(){done.clear();renderNodes();renderTeacher();showToast("Явц дахин эхэллээ ↺");}
+function resetProgress(){done.clear();submissions.length=0;renderNodes();renderTeacher();renderTeamsAndSubmissions();showToast("Явц дахин эхэллээ ↺");}
 
 function navigateTo(id){
   ['page-welcome','page-rules','page-teacher','page-map','page-clearing-detail'].forEach(p=>document.getElementById(p).classList.add('hidden'));
   document.getElementById(id).classList.remove('hidden');
+  if(id==='page-rules'||id==='page-map'||id==='page-clearing-detail')renderStudentTeams();
   if(id==='page-map')renderNodes();
-  if(id==='page-teacher')renderTeacher();
+  if(id==='page-teacher')switchTeacherTab(activeTeacherTab);
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function requestTeacherAccess(){document.getElementById('pin-modal').classList.remove('hidden');document.getElementById('pin-input').focus();}
 function closePinModal(){document.getElementById('pin-modal').classList.add('hidden');document.getElementById('pin-input').value='';}
 function verifyTeacherPin(){
-  if(document.getElementById('pin-input').value==='1234'){closePinModal();teacherMode=true;navigateTo('page-teacher');showToast("Багшийн горимд нэвтэрлээ! 🔐");}
+  if(document.getElementById('pin-input').value==='1234'){closePinModal();teacherMode=true;activeTeacherTab='lesson';navigateTo('page-teacher');showToast("Багшийн горимд нэвтэрлээ! 🔐");}
   else showToast("Пин код буруу байна! (Код: 1234)");
 }
 function exitTeacherMode(){teacherMode=false;navigateTo('page-rules');showToast("Сурагчийн горим руу шилжлээ.");}
@@ -343,8 +721,8 @@ function showToast(m){
   t.innerText=m;document.body.appendChild(t);
   setTimeout(()=>{t.style.opacity='0';setTimeout(()=>t.remove(),300);},3000);
 }
+applyPageSettings();
 initWelcomeAvatar();
+renderStudentTeams();
 renderNodes();
 </script>
-</body>
-</html>
