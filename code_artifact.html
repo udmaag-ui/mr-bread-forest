@@ -51,7 +51,7 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--txt);f
     <li class="bg-slate-800/70 rounded-2xl p-4">🤝 Бусдыг сонсож, хүндэтгэнэ. Аюулгүй байдлын дүрмээ сахина.</li>
   </ul>
 
-  <!-- Сурагчдын 4 багийн самбар (Дэг баталгаажуулалт ба онооны хяналт) -->
+  <!-- Сурагчдын 4 багийн самбар -->
   <div id="student-teams-box" class="mt-5 bg-slate-900/75 border border-emerald-500/30 rounded-2xl p-4 space-y-3">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <h3 class="font-fredoka text-lg text-emerald-300">🥯 Сурагчдын хэсэг — 4 Баг</h3>
@@ -69,7 +69,6 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--txt);f
     <button onclick="navigateTo('page-map')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-fredoka font-bold px-6 py-2 rounded-2xl">Газрын зураг 🗺️</button>
   </div>
 </section>
-
 
 <!-- PAGE 3: MAP -->
 <section id="page-map" class="hidden w-full max-w-6xl glass-card rounded-3xl p-4 md:p-8 shadow-2xl">
@@ -122,14 +121,13 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--txt);f
     <p class="text-slate-300 text-sm mt-1">Хичээлийн харагдац, засвар/үүсгэлт, хариулт ба багийн оноо</p>
   </div>
 
-  <!-- Багшийн дэд хэсгүүдийн цэс -->
   <div class="flex flex-wrap justify-center gap-2 mt-5 border-b border-slate-700 pb-4">
     <button id="tab-btn-lesson" onclick="switchTeacherTab('lesson')" class="teacher-tab-btn bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm">📚 Хичээлийн хэсэг</button>
     <button id="tab-btn-builder" onclick="switchTeacherTab('builder')" class="teacher-tab-btn bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-4 py-2 rounded-xl text-sm">🛠️ Засвар ба Үүсгэлт</button>
     <button id="tab-btn-teams" onclick="switchTeacherTab('teams')" class="teacher-tab-btn bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-4 py-2 rounded-xl text-sm">🏆 Баг ба Хариулт</button>
   </div>
 
-  <!-- 1. Хичээлийн хэсэг (Нүүр хэсэг, Ойн аялал, Онол, Даалгавар шууд харагдах/орох хэсэг) -->
+  <!-- 1. Хичээлийн хэсэг -->
   <div id="teacher-panel-lesson" class="mt-5 space-y-5">
     <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
@@ -149,7 +147,7 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--txt);f
     </div>
   </div>
 
-  <!-- 2. Засварын болон үүсгэлтийн хэсэг (Нүүр & дараагийн хуудсуудын текст, загвар засах + шинэ дасгал даалгавар үүсгэх) -->
+  <!-- 2. Засвар ба Үүсгэлт -->
   <div id="teacher-panel-builder" class="hidden mt-5 space-y-5">
     <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-3">
       <h3 class="font-fredoka text-lg text-amber-300">✨ Нүүр хуудас ба Аяллын дэгийн текст, харагдах байдал засах</h3>
@@ -214,7 +212,7 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--txt);f
     </div>
   </div>
 
-  <!-- 3. Багийн оноо ба сурагчдын хариултын хэсэг -->
+  <!-- 3. Баг ба Хариулт -->
   <div id="teacher-panel-teams" class="hidden mt-5 space-y-5">
     <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -238,6 +236,7 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--txt);f
     <button onclick="resetProgress()" class="text-rose-300 hover:text-rose-200 px-4 py-2 rounded-xl text-sm font-semibold">↺ Явцыг дахин эхлүүлэх</button>
   </div>
 </section>
+
 <!-- PIN MODAL -->
 <div id="pin-modal" class="hidden fixed inset-0 z-40 bg-black/70 flex items-center justify-center p-4">
   <div class="glass-card rounded-3xl p-6 w-full max-w-xs text-center">
@@ -260,7 +259,6 @@ const clearingData = {
   pe:{title:"6. Биеийн тамирын ойн цоорхой",icon:"⚽",subtitle:"Эрүүл чийрэг бие ба хөдөлгөөний дасгал",theory:"Аялалд явахад биеэ хэрхэн халаах вэ? Зөв амьсгалах техник болон багийн буухиа уралдааны дүрэм.",tasks:"Багийн даалгавар: 1 минутын хугацаанд саадтай замаар багийн тугийг хамгийн хурдан дамжуул.",color:"orange",note:"Эхлээд 3 минут халаалт хийлгэнэ. Саадыг аюулгүй зайтай байрлуул."},
   primary:{title:"7. Бага ангийн ойн цоорхой",icon:"✏️",subtitle:"Анхан шатны мэдлэг ба оньсого",theory:"Ургамал өсөхөд нар, агаар, ус хэрэгтэй бөгөөд тэдгээрээс гурил авдаг буудайн ургамал сонирхолтой.",tasks:"Оньсого: «Цагаан цаас шиг өнгөтэй, цалин мөнгө шиг амттай» тэр юу вэ? Хариултыг багаараа олоорой.",color:"yellow",note:"Оньсогын хариултыг багш өөрөө баталгаажуулна (жишээ нь талх/гурилтай холбоотой)."}
 };
-const colors={amber:["bg-amber-950/90 border-amber-500 hover:border-amber-300","text-amber-300"],emerald:["bg-emerald-950/90 border-emerald-500 hover:border-emerald-300","text-emerald-300"],cyan:["bg-cyan-950/90 border-cyan-500 hover:border-cyan-300","text-cyan-300"],purple:["bg-purple-950/90 border-purple-500 hover:border-purple-300","text-purple-300"],rose:["bg-rose-950/90 border-rose-500 hover:border-rose-300","text-rose-300"],orange:["bg-orange-950/90 border-orange-500 hover:border-orange-300","text-orange-300"],yellow:["bg-yellow-950/90 border-yellow-500 hover:border-yellow-300","text-yellow-300"]};
 const keys=Object.keys(clearingData);
 let current=null, done=new Set(), teacherMode=false, activeTeacherTab='lesson';
 
@@ -726,3 +724,5 @@ initWelcomeAvatar();
 renderStudentTeams();
 renderNodes();
 </script>
+</body>
+</html>
